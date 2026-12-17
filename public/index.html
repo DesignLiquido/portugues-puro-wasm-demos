@@ -64,6 +64,18 @@
           ctx.fill(); ctx.stroke();
           return 1;
         },
+        pp_gdi_pie: (_dc, l, t, r, b, x1, y1, x2, y2) => {
+          const cx = (l + r) / 2, cy = (t + b) / 2;
+          const a1 = Math.atan2(y1 - cy, x1 - cx);
+          const a2 = Math.atan2(y2 - cy, x2 - cx);
+          ctx.fillStyle = fill; ctx.strokeStyle = stroke;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.ellipse(cx, cy, (r - l) / 2, (b - t) / 2, 0, a1, a2, true);
+          ctx.closePath();
+          ctx.fill(); ctx.stroke();
+          return 1;
+        },
         pp_gdi_text_out_a: (_dc, x, y, ptr) => {
           ctx.fillStyle = textCor;
           ctx.font = fonte;

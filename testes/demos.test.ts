@@ -22,9 +22,11 @@ describe('Demos Gráficas Português Puro -> WASM (Execução Real)', () => {
 
             const retangulos: any[] = [];
             const elipses: any[] = [];
+            const fatias: any[] = [];
             const { env } = criarImportsHostWasm({
                 aoRetangulo: (x, y, w, h, fill) => retangulos.push({ x, y, w, h, fill }),
-                aoElipse: (cx, cy, rx, ry, fill) => elipses.push({ cx, cy, rx, ry, fill })
+                aoElipse: (cx, cy, rx, ry, fill) => elipses.push({ cx, cy, rx, ry, fill }),
+                aoFatia: (cx, cy, rx, ry, _a1, _a2, fill) => fatias.push({ cx, cy, rx, ry, fill })
             });
 
             const { instance } = await WebAssembly.instantiate(bytes, { env });
@@ -33,7 +35,9 @@ describe('Demos Gráficas Português Puro -> WASM (Execução Real)', () => {
 
             expect(retangulos).toHaveLength(1);
             expect(retangulos[0]).toEqual({ x: 0, y: 0, w: 400, h: 400, fill: 'rgb(255, 255, 255)' });
-            expect(elipses).toHaveLength(4);
+            expect(fatias).toHaveLength(1);
+            expect(fatias[0].fill).toBe('rgb(255, 255, 255)');
+            expect(elipses).toHaveLength(5);
             expect(elipses[0]).toEqual({ cx: 200, cy: 200, rx: 160, ry: 160, fill: 'rgb(0, 0, 0)' });
         } finally {
             fs.rmSync(tempDir, { recursive: true, force: true });
