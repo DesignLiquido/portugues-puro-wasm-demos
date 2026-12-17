@@ -130,7 +130,10 @@
       <main class="center-pane">
         <div class="center-toolbar">
           <span id="demo-titulo">Preview</span>
-          <button class="toggle-btn" onclick="reexecutarAtual()">↻ Executar novamente</button>
+          <div style="display:flex; gap:6px;">
+            <button id="btn-compartilhar" class="toggle-btn" onclick="compartilharDemo()">Compartilhar</button>
+            <button class="toggle-btn" onclick="reexecutarAtual()">↻ Executar novamente</button>
+          </div>
         </div>
         <div class="center-stage">
           <canvas id="tela" width="400" height="400"></canvas>
@@ -160,7 +163,9 @@
       { id: 'ola-mundo-visual', nome: 'Olá Mundo Visual', wasm: 'wasm/ola-mundo-visual.wasm', src: 'src/ola-mundo-visual.pop' }
     ];
 
-    let demoAtual = DEMOS[0];
+    const paramsIniciais = new URLSearchParams(window.location.search);
+    const idInicial = paramsIniciais.get('demo');
+    let demoAtual = DEMOS.find(d => d.id === idInicial) || DEMOS[0];
     const ctx = document.getElementById('tela').getContext('2d');
     const dec = new TextDecoder('utf-8');
 
@@ -340,17 +345,43 @@
       document.getElementById('status-texto').textContent = `${demo.nome} concluído`;
     }
 
-    async function selecionarDemo(demo) {
+    async function selecionarDemo(demo, atualizarUrl = true) {
       demoAtual = demo;
+      if (atualizarUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('demo', demo.id);
+        window.history.replaceState(null, '', url.toString());
+      }
       renderizarLista();
       await Promise.all([carregarCodigo(demo), executarWasm(demo)]);
+    }
+
+    async function compartilharDemo() {
+      const url = new URL(window.location.href);
+      url.searchParams.set('demo', demoAtual.id);
+      const link = url.toString();
+      try {
+        await navigator.clipboard.writeText(link);
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = link;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+      }
+      const btn = document.getElementById('btn-compartilhar');
+      const anterior = btn.textContent;
+      btn.textContent = '✓ Link copiado!';
+      document.getElementById('status-texto').textContent = `Link copiado: ${link}`;
+      setTimeout(() => { btn.textContent = anterior; }, 1800);
     }
 
     function reexecutarAtual() {
       executarWasm(demoAtual);
     }
 
-    selecionarDemo(demoAtual);
+    selecionarDemo(demoAtual, Boolean(idInicial));
   </script>
 </body>
 </html>
