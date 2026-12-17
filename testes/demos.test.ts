@@ -69,8 +69,9 @@ describe('Demos Gráficas Português Puro -> WASM (Execução Real)', () => {
             expect(main()).toBe(0);
 
             expect(elipses).toHaveLength(6);
-            expect(elipses[0].rx).toBe(20);
-            expect(elipses[5].rx).toBe(145);
+            expect(elipses[0].rx).toBe(160);
+            expect(elipses[5].rx).toBe(35);
+            expect(elipses[0].fill).not.toBe(elipses[2].fill);
         } finally {
             fs.rmSync(tempDir, { recursive: true, force: true });
         }
