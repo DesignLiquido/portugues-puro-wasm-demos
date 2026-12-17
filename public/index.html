@@ -38,11 +38,18 @@
 
     .pane {
       display: flex; flex-direction: column; background: var(--bg-sidebar);
-      min-width: 0; transition: width 0.15s ease;
+      min-width: 0; flex-shrink: 0;
     }
-    .pane-left { width: 230px; border-right: 1px solid var(--border); }
-    .pane-right { width: 460px; border-left: 1px solid var(--border); background: var(--bg-editor); }
+    .pane-left { width: 220px; border-right: 1px solid var(--border); }
+    .pane-right { width: 580px; border-left: 1px solid var(--border); background: var(--bg-editor); }
     .pane.collapsed { width: 0 !important; overflow: hidden; border: none; }
+
+    .resizer {
+      width: 4px; cursor: col-resize; background: transparent; flex-shrink: 0;
+      transition: background 0.12s;
+    }
+    .resizer:hover, .resizer.ativo { background: var(--accent); }
+    .pane.collapsed + .resizer, .resizer.oculto { display: none; }
 
     .pane-header {
       height: 34px; padding: 0 12px; border-bottom: 1px solid var(--border);
@@ -118,6 +125,7 @@
         </div>
         <ul id="lista-exemplos" class="file-list"></ul>
       </aside>
+      <div id="resizer-left" class="resizer" title="Arraste para redimensionar"></div>
 
       <main class="center-pane">
         <div class="center-toolbar">
@@ -129,6 +137,7 @@
         </div>
       </main>
 
+      <div id="resizer-right" class="resizer" title="Arraste para redimensionar"></div>
       <aside id="pane-right" class="pane pane-right">
         <div class="pane-header">
           <span id="codigo-titulo">Código-Fonte (.pop)</span>
@@ -158,9 +167,48 @@
     function alternarPainel(lado) {
       const pane = document.getElementById(`pane-${lado}`);
       const btn = document.getElementById(`btn-${lado}`);
+      const resizer = document.getElementById(`resizer-${lado}`);
       const recolhido = pane.classList.toggle('collapsed');
       btn.classList.toggle('ativo', !recolhido);
+      if (resizer) resizer.classList.toggle('oculto', recolhido);
     }
+
+    function configurarRedimensionador(resizerId, paneId, direcao) {
+      const resizer = document.getElementById(resizerId);
+      const pane = document.getElementById(paneId);
+      let arrastando = false;
+      let inicioX = 0;
+      let larguraInicial = 0;
+
+      resizer.addEventListener('pointerdown', (e) => {
+        arrastando = true;
+        inicioX = e.clientX;
+        larguraInicial = pane.getBoundingClientRect().width;
+        resizer.classList.add('ativo');
+        document.body.style.userSelect = 'none';
+        resizer.setPointerCapture(e.pointerId);
+      });
+
+      resizer.addEventListener('pointermove', (e) => {
+        if (!arrastando) return;
+        const delta = (e.clientX - inicioX) * direcao;
+        const maxLargura = Math.max(320, window.innerWidth - 360);
+        const novaLargura = Math.min(maxLargura, Math.max(180, larguraInicial + delta));
+        pane.style.width = `${novaLargura}px`;
+      });
+
+      const encerrar = () => {
+        if (!arrastando) return;
+        arrastando = false;
+        resizer.classList.remove('ativo');
+        document.body.style.userSelect = '';
+      };
+      resizer.addEventListener('pointerup', encerrar);
+      resizer.addEventListener('pointercancel', encerrar);
+    }
+
+    configurarRedimensionador('resizer-left', 'pane-left', 1);
+    configurarRedimensionador('resizer-right', 'pane-right', -1);
 
     function colorrefParaCss(c) {
       return `rgb(${c & 255}, ${(c >> 8) & 255}, ${(c >> 16) & 255})`;

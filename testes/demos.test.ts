@@ -44,7 +44,7 @@ describe('Demos Gráficas Português Puro -> WASM (Execução Real)', () => {
         }
     });
 
-    it('compila e executa circulo-cromatico.pop com laço Itere/Reitere em WASM', async () => {
+    it('compila e executa circulo-cromatico.pop gerando uma roda cromática de 12 fatias em WASM', async () => {
         const caminhoPop = path.join(__dirname, '..', 'demos', 'circulo-cromatico', 'circulo-cromatico.pop');
         const linhas = fs.readFileSync(caminhoPop, 'utf8').split(/\r?\n/);
 
@@ -59,19 +59,20 @@ describe('Demos Gráficas Português Puro -> WASM (Execução Real)', () => {
             ligarParaWasm(ir, arquivoWasm, false);
             const bytes = fs.readFileSync(arquivoWasm);
 
-            const elipses: any[] = [];
+            const fatias: any[] = [];
             const { env } = criarImportsHostWasm({
-                aoElipse: (cx, cy, rx, ry, fill) => elipses.push({ cx, cy, rx, ry, fill })
+                aoFatia: (cx, cy, rx, ry, _a1, _a2, fill) => fatias.push({ cx, cy, rx, ry, fill })
             });
 
             const { instance } = await WebAssembly.instantiate(bytes, { env });
             const main = instance.exports.main as () => number;
             expect(main()).toBe(0);
 
-            expect(elipses).toHaveLength(6);
-            expect(elipses[0].rx).toBe(160);
-            expect(elipses[5].rx).toBe(35);
-            expect(elipses[0].fill).not.toBe(elipses[2].fill);
+            expect(fatias).toHaveLength(12);
+            expect(fatias[0].rx).toBe(160);
+            expect(fatias[0].fill).toBe('rgb(255, 0, 0)');
+            expect(fatias[4].fill).toBe('rgb(0, 255, 0)');
+            expect(fatias[8].fill).toBe('rgb(0, 0, 255)');
         } finally {
             fs.rmSync(tempDir, { recursive: true, force: true });
         }

@@ -1,18 +1,89 @@
 Rotina para que se execute:
   Atribua 0 para um pincel.
+  Atribua 0 para uma caneta.
   Atribua 0 para um descartado.
-  Atribua 0 para um índice.
-  Atribua 160 para um raio.
   Atribua 0 para uma cor.
-  Itere.
-    Atribua 200 menos o raio para um esquerdo.
-    Atribua 200 mais o raio para um direito.
-    Atribua o índice vezes 40 para uma matiz.
-    Processe "shlwapi.dll" "ColorHLSToRGB" com a matiz e 120 e 240 retornando a cor.
-    Processe "gdi32.dll" "CreateSolidBrush" com a cor retornando o pincel.
-    Processe "gdi32.dll" "SelectObject" com 0 e o pincel retornando o descartado.
-    Processe "gdi32.dll" "Ellipse" com 0 e o esquerdo e o esquerdo e o direito e o direito retornando o descartado.
-    Adicione 1 ao índice.
-    Subtraia 25 desde o raio.
-    Se o índice for maior ou igual a 6, pare.
-  Reitere.
+
+  Processe "shlwapi.dll" "ColorHLSToRGB" com 0 e 120 e 240 retornando a cor.
+  Processe "gdi32.dll" "CreateSolidBrush" com a cor retornando o pincel.
+  Processe "gdi32.dll" "CreatePen" com 0 e 1 e a cor retornando a caneta.
+  Processe "gdi32.dll" "SelectObject" com 0 e o pincel retornando o descartado.
+  Processe "gdi32.dll" "SelectObject" com 0 e a caneta retornando o descartado.
+  Processe "gdi32.dll" "Pie" com 0 e 40 e 40 e 360 e 360 e 360 e 200 e 339 e 120 retornando o descartado.
+
+  Processe "shlwapi.dll" "ColorHLSToRGB" com 20 e 120 e 240 retornando a cor.
+  Processe "gdi32.dll" "CreateSolidBrush" com a cor retornando o pincel.
+  Processe "gdi32.dll" "CreatePen" com 0 e 1 e a cor retornando a caneta.
+  Processe "gdi32.dll" "SelectObject" com 0 e o pincel retornando o descartado.
+  Processe "gdi32.dll" "SelectObject" com 0 e a caneta retornando o descartado.
+  Processe "gdi32.dll" "Pie" com 0 e 40 e 40 e 360 e 360 e 339 e 120 e 280 e 61 retornando o descartado.
+
+  Processe "shlwapi.dll" "ColorHLSToRGB" com 40 e 120 e 240 retornando a cor.
+  Processe "gdi32.dll" "CreateSolidBrush" com a cor retornando o pincel.
+  Processe "gdi32.dll" "CreatePen" com 0 e 1 e a cor retornando a caneta.
+  Processe "gdi32.dll" "SelectObject" com 0 e o pincel retornando o descartado.
+  Processe "gdi32.dll" "SelectObject" com 0 e a caneta retornando o descartado.
+  Processe "gdi32.dll" "Pie" com 0 e 40 e 40 e 360 e 360 e 280 e 61 e 200 e 40 retornando o descartado.
+
+  Processe "shlwapi.dll" "ColorHLSToRGB" com 60 e 120 e 240 retornando a cor.
+  Processe "gdi32.dll" "CreateSolidBrush" com a cor retornando o pincel.
+  Processe "gdi32.dll" "CreatePen" com 0 e 1 e a cor retornando a caneta.
+  Processe "gdi32.dll" "SelectObject" com 0 e o pincel retornando o descartado.
+  Processe "gdi32.dll" "SelectObject" com 0 e a caneta retornando o descartado.
+  Processe "gdi32.dll" "Pie" com 0 e 40 e 40 e 360 e 360 e 200 e 40 e 120 e 61 retornando o descartado.
+
+  Processe "shlwapi.dll" "ColorHLSToRGB" com 80 e 120 e 240 retornando a cor.
+  Processe "gdi32.dll" "CreateSolidBrush" com a cor retornando o pincel.
+  Processe "gdi32.dll" "CreatePen" com 0 e 1 e a cor retornando a caneta.
+  Processe "gdi32.dll" "SelectObject" com 0 e o pincel retornando o descartado.
+  Processe "gdi32.dll" "SelectObject" com 0 e a caneta retornando o descartado.
+  Processe "gdi32.dll" "Pie" com 0 e 40 e 40 e 360 e 360 e 120 e 61 e 61 e 120 retornando o descartado.
+
+  Processe "shlwapi.dll" "ColorHLSToRGB" com 100 e 120 e 240 retornando a cor.
+  Processe "gdi32.dll" "CreateSolidBrush" com a cor retornando o pincel.
+  Processe "gdi32.dll" "CreatePen" com 0 e 1 e a cor retornando a caneta.
+  Processe "gdi32.dll" "SelectObject" com 0 e o pincel retornando o descartado.
+  Processe "gdi32.dll" "SelectObject" com 0 e a caneta retornando o descartado.
+  Processe "gdi32.dll" "Pie" com 0 e 40 e 40 e 360 e 360 e 61 e 120 e 40 e 200 retornando o descartado.
+
+  Processe "shlwapi.dll" "ColorHLSToRGB" com 120 e 120 e 240 retornando a cor.
+  Processe "gdi32.dll" "CreateSolidBrush" com a cor retornando o pincel.
+  Processe "gdi32.dll" "CreatePen" com 0 e 1 e a cor retornando a caneta.
+  Processe "gdi32.dll" "SelectObject" com 0 e o pincel retornando o descartado.
+  Processe "gdi32.dll" "SelectObject" com 0 e a caneta retornando o descartado.
+  Processe "gdi32.dll" "Pie" com 0 e 40 e 40 e 360 e 360 e 40 e 200 e 61 e 280 retornando o descartado.
+
+  Processe "shlwapi.dll" "ColorHLSToRGB" com 140 e 120 e 240 retornando a cor.
+  Processe "gdi32.dll" "CreateSolidBrush" com a cor retornando o pincel.
+  Processe "gdi32.dll" "CreatePen" com 0 e 1 e a cor retornando a caneta.
+  Processe "gdi32.dll" "SelectObject" com 0 e o pincel retornando o descartado.
+  Processe "gdi32.dll" "SelectObject" com 0 e a caneta retornando o descartado.
+  Processe "gdi32.dll" "Pie" com 0 e 40 e 40 e 360 e 360 e 61 e 280 e 120 e 339 retornando o descartado.
+
+  Processe "shlwapi.dll" "ColorHLSToRGB" com 160 e 120 e 240 retornando a cor.
+  Processe "gdi32.dll" "CreateSolidBrush" com a cor retornando o pincel.
+  Processe "gdi32.dll" "CreatePen" com 0 e 1 e a cor retornando a caneta.
+  Processe "gdi32.dll" "SelectObject" com 0 e o pincel retornando o descartado.
+  Processe "gdi32.dll" "SelectObject" com 0 e a caneta retornando o descartado.
+  Processe "gdi32.dll" "Pie" com 0 e 40 e 40 e 360 e 360 e 120 e 339 e 200 e 360 retornando o descartado.
+
+  Processe "shlwapi.dll" "ColorHLSToRGB" com 180 e 120 e 240 retornando a cor.
+  Processe "gdi32.dll" "CreateSolidBrush" com a cor retornando o pincel.
+  Processe "gdi32.dll" "CreatePen" com 0 e 1 e a cor retornando a caneta.
+  Processe "gdi32.dll" "SelectObject" com 0 e o pincel retornando o descartado.
+  Processe "gdi32.dll" "SelectObject" com 0 e a caneta retornando o descartado.
+  Processe "gdi32.dll" "Pie" com 0 e 40 e 40 e 360 e 360 e 200 e 360 e 280 e 339 retornando o descartado.
+
+  Processe "shlwapi.dll" "ColorHLSToRGB" com 200 e 120 e 240 retornando a cor.
+  Processe "gdi32.dll" "CreateSolidBrush" com a cor retornando o pincel.
+  Processe "gdi32.dll" "CreatePen" com 0 e 1 e a cor retornando a caneta.
+  Processe "gdi32.dll" "SelectObject" com 0 e o pincel retornando o descartado.
+  Processe "gdi32.dll" "SelectObject" com 0 e a caneta retornando o descartado.
+  Processe "gdi32.dll" "Pie" com 0 e 40 e 40 e 360 e 360 e 280 e 339 e 339 e 280 retornando o descartado.
+
+  Processe "shlwapi.dll" "ColorHLSToRGB" com 220 e 120 e 240 retornando a cor.
+  Processe "gdi32.dll" "CreateSolidBrush" com a cor retornando o pincel.
+  Processe "gdi32.dll" "CreatePen" com 0 e 1 e a cor retornando a caneta.
+  Processe "gdi32.dll" "SelectObject" com 0 e o pincel retornando o descartado.
+  Processe "gdi32.dll" "SelectObject" com 0 e a caneta retornando o descartado.
+  Processe "gdi32.dll" "Pie" com 0 e 40 e 40 e 360 e 360 e 339 e 280 e 360 e 200 retornando o descartado.
