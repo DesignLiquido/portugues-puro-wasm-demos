@@ -14,27 +14,43 @@
   <div>
     <button onclick="executarDemo('wasm/yin-yang.wasm')">Yin Yang</button>
     <button onclick="executarDemo('wasm/circulo-cromatico.wasm')">Círculo Cromático</button>
+    <button onclick="executarDemo('wasm/ola-mundo-visual.wasm')">Olá Mundo Visual</button>
   </div>
   <canvas id="tela" width="400" height="400"></canvas>
   <script>
     const ctx = document.getElementById('tela').getContext('2d');
+    const dec = new TextDecoder('utf-8');
     function colorrefParaCss(c) {
       return `rgb(${c & 255}, ${(c >> 8) & 255}, ${(c >> 16) & 255})`;
     }
+    function lerStr(mem, ptr) {
+      if (!mem || !ptr) return '';
+      const bytes = new Uint8Array(mem.buffer);
+      let fim = ptr;
+      while (fim < bytes.length && bytes[fim] !== 0) fim++;
+      return dec.decode(bytes.subarray(ptr, fim));
+    }
     async function executarDemo(url) {
       ctx.clearRect(0, 0, 400, 400);
-      let h = 100, fill = '#fff', stroke = '#000';
+      let h = 100, fill = '#fff', stroke = '#000', textCor = '#000', fonte = '16px sans-serif', memoria = null;
       const objs = new Map();
       const env = {
         pp_gdi_create_brush: (c) => { objs.set(++h, { t: 'b', c: colorrefParaCss(c) }); return h; },
         pp_gdi_create_pen: (_s, _w, c) => { objs.set(++h, { t: 'p', c: colorrefParaCss(c) }); return h; },
+        pp_gdi_create_font: (alt, ...args) => {
+          const fam = lerStr(memoria, args[args.length - 1]) || 'sans-serif';
+          objs.set(++h, { t: 'f', f: `${Math.max(8, Math.abs(alt || 16))}px ${fam}` });
+          return h;
+        },
         pp_gdi_select_object: (_dc, id) => {
           const o = objs.get(id);
           if (o?.t === 'b') fill = o.c;
           if (o?.t === 'p') stroke = o.c;
+          if (o?.t === 'f') fonte = o.f;
           return id;
         },
         pp_gdi_delete_object: (id) => { objs.delete(id); return 1; },
+        pp_gdi_set_text_color: (_dc, c) => { textCor = colorrefParaCss(c); return c; },
         pp_gdi_rectangle: (_dc, l, t, r, b) => {
           ctx.fillStyle = fill; ctx.strokeStyle = stroke;
           ctx.fillRect(l, t, r - l, b - t);
@@ -47,9 +63,16 @@
           ctx.ellipse((l + r) / 2, (t + b) / 2, (r - l) / 2, (b - t) / 2, 0, 0, Math.PI * 2);
           ctx.fill(); ctx.stroke();
           return 1;
+        },
+        pp_gdi_text_out_a: (_dc, x, y, ptr) => {
+          ctx.fillStyle = textCor;
+          ctx.font = fonte;
+          ctx.fillText(lerStr(memoria, ptr), x, y);
+          return 1;
         }
       };
       const { instance } = await WebAssembly.instantiateStreaming(fetch(url), { env });
+      memoria = instance.exports.memory;
       instance.exports.main();
     }
     executarDemo('wasm/yin-yang.wasm');

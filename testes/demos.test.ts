@@ -22,7 +22,7 @@ describe('Demos Gráficas Português Puro -> WASM (Execução Real)', () => {
 
             const retangulos: any[] = [];
             const elipses: any[] = [];
-            const env = criarImportsHostWasm({
+            const { env } = criarImportsHostWasm({
                 aoRetangulo: (x, y, w, h, fill) => retangulos.push({ x, y, w, h, fill }),
                 aoElipse: (cx, cy, rx, ry, fill) => elipses.push({ cx, cy, rx, ry, fill })
             });
@@ -56,7 +56,7 @@ describe('Demos Gráficas Português Puro -> WASM (Execução Real)', () => {
             const bytes = fs.readFileSync(arquivoWasm);
 
             const elipses: any[] = [];
-            const env = criarImportsHostWasm({
+            const { env } = criarImportsHostWasm({
                 aoElipse: (cx, cy, rx, ry, fill) => elipses.push({ cx, cy, rx, ry, fill })
             });
 
@@ -67,6 +67,46 @@ describe('Demos Gráficas Português Puro -> WASM (Execução Real)', () => {
             expect(elipses).toHaveLength(6);
             expect(elipses[0].rx).toBe(20);
             expect(elipses[5].rx).toBe(145);
+        } finally {
+            fs.rmSync(tempDir, { recursive: true, force: true });
+        }
+    });
+
+    it('compila e executa ola-mundo-visual.pop lendo texto e fonte da memória linear WASM', async () => {
+        const caminhoPop = path.join(__dirname, '..', 'demos', 'ola-mundo-visual', 'ola-mundo-visual.pop');
+        const linhas = fs.readFileSync(caminhoPop, 'utf8').split(/\r?\n/);
+
+        const resolvido = new PipelineResolucao().executar(linhas);
+        expect(resolvido.erros).toHaveLength(0);
+
+        const { ir } = new CompiladorWasm().compilarIr(resolvido, { nomeModulo: 'ola-mundo-visual' });
+        const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-demo-'));
+        const arquivoWasm = path.join(tempDir, 'ola-mundo-visual.wasm');
+
+        try {
+            ligarParaWasm(ir, arquivoWasm, false);
+            const bytes = fs.readFileSync(arquivoWasm);
+
+            let memoria: WebAssembly.Memory | undefined;
+            const textos: any[] = [];
+            const { env } = criarImportsHostWasm({
+                obterMemoria: () => memoria,
+                aoTexto: (texto, x, y, cor, fonte) => textos.push({ texto, x, y, cor, fonte })
+            });
+
+            const { instance } = await WebAssembly.instantiate(bytes, { env });
+            memoria = instance.exports.memory as WebAssembly.Memory;
+            const main = instance.exports.main as () => number;
+            expect(main()).toBe(0);
+
+            expect(textos).toHaveLength(1);
+            expect(textos[0]).toEqual({
+                texto: 'Olá, Mundo Visual!',
+                x: 80,
+                y: 200,
+                cor: 'rgb(0, 0, 255)',
+                fonte: '28px Georgia'
+            });
         } finally {
             fs.rmSync(tempDir, { recursive: true, force: true });
         }

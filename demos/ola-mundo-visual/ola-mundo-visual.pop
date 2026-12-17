@@ -1,0 +1,11 @@
+Rotina para que se execute:
+  Atribua 0 para um pincel.
+  Atribua 0 para uma fonte.
+  Atribua 0 para um descartado.
+  Processe "gdi32.dll" "CreateSolidBrush" com 16777215 retornando o pincel.
+  Processe "gdi32.dll" "SelectObject" com 0 e o pincel retornando o descartado.
+  Processe "gdi32.dll" "Rectangle" com 0 e 0 e 0 e 400 e 400 retornando o descartado.
+  Processe "gdi32.dll" "CreateFontA" com 28 e 0 e 0 e 0 e 700 e 0 e 0 e 0 e 0 e 0 e 0 e 0 e 0 e "Georgia" retornando a fonte.
+  Processe "gdi32.dll" "SelectObject" com 0 e a fonte retornando o descartado.
+  Processe "gdi32.dll" "SetTextColor" com 0 e 16711680 retornando o descartado.
+  Processe "gdi32.dll" "TextOutA" com 0 e 80 e 200 e "Olá, Mundo Visual!" e 18 retornando o descartado.
