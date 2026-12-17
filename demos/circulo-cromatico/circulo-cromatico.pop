@@ -1,0 +1,16 @@
+Rotina para que se execute:
+  Atribua 0 para um pincel.
+  Atribua 0 para um descartado.
+  Atribua 0 para um índice.
+  Atribua 20 para um raio.
+  Itere.
+    Atribua 200 menos o raio para um esquerdo.
+    Atribua 200 mais o raio para um direito.
+    Atribua o índice vezes 40 para uma cor.
+    Processe "gdi32.dll" "CreateSolidBrush" com a cor retornando o pincel.
+    Processe "gdi32.dll" "SelectObject" com 0 e o pincel retornando o descartado.
+    Processe "gdi32.dll" "Ellipse" com 0 e o esquerdo e o esquerdo e o direito e o direito retornando o descartado.
+    Adicione 1 ao índice.
+    Adicione 25 ao raio.
+    Se o índice for maior ou igual a 6, pare.
+  Reitere.

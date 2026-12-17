@@ -1,0 +1,18 @@
+{
+    "compilerOptions": {
+        "outDir": "dist",
+        "module": "CommonJS",
+        "target": "es2017",
+        "allowJs": true,
+        "esModuleInterop": true,
+        "strictNullChecks": false,
+        "noImplicitAny": false,
+        "types": ["node", "jest"],
+        "baseUrl": ".",
+        "paths": {
+            "@designliquido/portugues-puro-wasm": ["../portugues-puro-wasm/dist/index"],
+            "@designliquido/portugues-puro-wasm/*": ["../portugues-puro-wasm/dist/*"]
+        }
+    },
+    "exclude": ["node_modules", "dist"]
+}

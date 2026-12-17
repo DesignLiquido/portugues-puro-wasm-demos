@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Português Puro WASM Demos</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; background: #111; color: #eee; }
+    canvas { border: 1px solid #444; background: #fff; display: block; margin-top: 1rem; }
+    button { margin-right: 0.5rem; padding: 0.5rem 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Português Puro → WebAssembly (Canvas 2D)</h1>
+  <div>
+    <button onclick="executarDemo('wasm/yin-yang.wasm')">Yin Yang</button>
+    <button onclick="executarDemo('wasm/circulo-cromatico.wasm')">Círculo Cromático</button>
+  </div>
+  <canvas id="tela" width="400" height="400"></canvas>
+  <script>
+    const ctx = document.getElementById('tela').getContext('2d');
+    function colorrefParaCss(c) {
+      return `rgb(${c & 255}, ${(c >> 8) & 255}, ${(c >> 16) & 255})`;
+    }
+    async function executarDemo(url) {
+      ctx.clearRect(0, 0, 400, 400);
+      let h = 100, fill = '#fff', stroke = '#000';
+      const objs = new Map();
+      const env = {
+        pp_gdi_create_brush: (c) => { objs.set(++h, { t: 'b', c: colorrefParaCss(c) }); return h; },
+        pp_gdi_create_pen: (_s, _w, c) => { objs.set(++h, { t: 'p', c: colorrefParaCss(c) }); return h; },
+        pp_gdi_select_object: (_dc, id) => {
+          const o = objs.get(id);
+          if (o?.t === 'b') fill = o.c;
+          if (o?.t === 'p') stroke = o.c;
+          return id;
+        },
+        pp_gdi_delete_object: (id) => { objs.delete(id); return 1; },
+        pp_gdi_rectangle: (_dc, l, t, r, b) => {
+          ctx.fillStyle = fill; ctx.strokeStyle = stroke;
+          ctx.fillRect(l, t, r - l, b - t);
+          ctx.strokeRect(l, t, r - l, b - t);
+          return 1;
+        },
+        pp_gdi_ellipse: (_dc, l, t, r, b) => {
+          ctx.fillStyle = fill; ctx.strokeStyle = stroke;
+          ctx.beginPath();
+          ctx.ellipse((l + r) / 2, (t + b) / 2, (r - l) / 2, (b - t) / 2, 0, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+          return 1;
+        }
+      };
+      const { instance } = await WebAssembly.instantiateStreaming(fetch(url), { env });
+      instance.exports.main();
+    }
+    executarDemo('wasm/yin-yang.wasm');
+  </script>
+</body>
+</html>
