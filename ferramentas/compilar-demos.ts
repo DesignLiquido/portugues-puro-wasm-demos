@@ -19,7 +19,9 @@ import { CompiladorWasm, ligarParaWasm } from '@designliquido/portugues-puro-was
 
 const dirDemos = path.join(__dirname, '..', 'demos');
 const dirSaida = path.join(__dirname, '..', 'public', 'wasm');
+const dirFontesPublic = path.join(__dirname, '..', 'public', 'src');
 fs.mkdirSync(dirSaida, { recursive: true });
+fs.mkdirSync(dirFontesPublic, { recursive: true });
 
 for (const nomeDemo of fs.readdirSync(dirDemos)) {
     const pastaDemo = path.join(dirDemos, nomeDemo);
@@ -27,7 +29,10 @@ for (const nomeDemo of fs.readdirSync(dirDemos)) {
     const arquivoPop = fs.readdirSync(pastaDemo).find(f => f.endsWith('.pop'));
     if (!arquivoPop) continue;
 
-    const linhas = fs.readFileSync(path.join(pastaDemo, arquivoPop), 'utf8').split(/\r?\n/);
+    const conteudo = fs.readFileSync(path.join(pastaDemo, arquivoPop), 'utf8');
+    fs.writeFileSync(path.join(dirFontesPublic, `${nomeDemo}.pop`), conteudo, 'utf8');
+
+    const linhas = conteudo.split(/\r?\n/);
     const resolvido = new PipelineResolucao().executar(linhas);
     const { ir } = new CompiladorWasm().compilarIr(resolvido, { nomeModulo: nomeDemo });
     const destino = path.join(dirSaida, `${nomeDemo}.wasm`);
