@@ -2,35 +2,35 @@ import Module from 'module';
 const origResolve = (Module as any)._resolveFilename;
 (Module as any)._resolveFilename = function (request: string, parent: any, isMain: boolean, options: any) {
     if (request === '@designliquido/portugues-puro-wasm') {
-        request = path.resolve(__dirname, '..', '..', 'portugues-puro-wasm', 'dist', 'index.js');
+        request = caminho.resolve(__dirname, '..', '..', 'portugues-puro-wasm', 'dist', 'index.js');
     } else if (request === '@designliquido/portugues-puro-llvm') {
-        request = path.resolve(__dirname, '..', '..', 'portugues-puro-llvm', 'dist', 'index.js');
+        request = caminho.resolve(__dirname, '..', '..', 'portugues-puro-llvm', 'dist', 'index.js');
     } else if (request.startsWith('@designliquido/portugues-puro-llvm/')) {
         const sub = request.slice('@designliquido/portugues-puro-llvm/'.length);
-        request = path.resolve(__dirname, '..', '..', 'portugues-puro-llvm', 'dist', `${sub}.js`);
+        request = caminho.resolve(__dirname, '..', '..', 'portugues-puro-llvm', 'dist', `${sub}.js`);
     }
     return origResolve.call(this, request, parent, isMain, options);
 };
 
-import * as fs from 'fs';
-import * as path from 'path';
+import * as sistemaArquivos from 'fs';
+import * as caminho from 'path';
 import { PipelineResolucao } from '@designliquido/portugues-puro/resolvedor/pipeline-resolucao';
 import { CompiladorWasm, ligarParaWasm } from '@designliquido/portugues-puro-wasm';
 
-const dirDemos = path.join(__dirname, '..', 'demos');
-const dirSaida = path.join(__dirname, '..', 'public', 'wasm');
-const dirFontesPublic = path.join(__dirname, '..', 'public', 'src');
-fs.mkdirSync(dirSaida, { recursive: true });
-fs.mkdirSync(dirFontesPublic, { recursive: true });
+const dirDemos = caminho.join(__dirname, '..', 'demos');
+const dirSaida = caminho.join(__dirname, '..', 'public', 'wasm');
+const dirFontesPublic = caminho.join(__dirname, '..', 'public', 'src');
+sistemaArquivos.mkdirSync(dirSaida, { recursive: true });
+sistemaArquivos.mkdirSync(dirFontesPublic, { recursive: true });
 
-for (const nomeDemo of fs.readdirSync(dirDemos)) {
-    const pastaDemo = path.join(dirDemos, nomeDemo);
-    if (!fs.statSync(pastaDemo).isDirectory()) continue;
-    const arquivoPop = fs.readdirSync(pastaDemo).find(f => f.endsWith('.pop'));
+for (const nomeDemo of sistemaArquivos.readdirSync(dirDemos)) {
+    const pastaDemo = caminho.join(dirDemos, nomeDemo);
+    if (!sistemaArquivos.statSync(pastaDemo).isDirectory()) continue;
+    const arquivoPop = sistemaArquivos.readdirSync(pastaDemo).find(f => f.endsWith('.pop'));
     if (!arquivoPop) continue;
 
-    const conteudo = fs.readFileSync(path.join(pastaDemo, arquivoPop), 'utf8');
-    fs.writeFileSync(path.join(dirFontesPublic, `${nomeDemo}.pop`), conteudo, 'utf8');
+    const conteudo = sistemaArquivos.readFileSync(caminho.join(pastaDemo, arquivoPop), 'utf8');
+    sistemaArquivos.writeFileSync(caminho.join(dirFontesPublic, `${nomeDemo}.pop`), conteudo, 'utf8');
 
     const linhas = conteudo.split(/\r?\n/);
     const resolvido = new PipelineResolucao().executar(linhas);
@@ -41,7 +41,7 @@ for (const nomeDemo of fs.readdirSync(dirDemos)) {
     }
 
     const { ir } = new CompiladorWasm().compilarIr(resolvido, { nomeModulo: nomeDemo });
-    const destino = path.join(dirSaida, `${nomeDemo}.wasm`);
+    const destino = caminho.join(dirSaida, `${nomeDemo}.wasm`);
     ligarParaWasm(ir, destino, false);
     console.log(`Compilado: ${destino}`);
 }
