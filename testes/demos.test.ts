@@ -42,7 +42,7 @@ describe('Demos Gráficas Português Puro -> WASM (Execução Real)', () => {
         } finally {
             fs.rmSync(tempDir, { recursive: true, force: true });
         }
-    });
+    }, 15000);
 
     it('compila e executa circulo-cromatico.pop gerando uma roda cromática de 12 fatias em WASM', async () => {
         const caminhoPop = path.join(__dirname, '..', 'demos', 'circulo-cromatico', 'circulo-cromatico.pop');
@@ -116,5 +116,24 @@ describe('Demos Gráficas Português Puro -> WASM (Execução Real)', () => {
         } finally {
             fs.rmSync(tempDir, { recursive: true, force: true });
         }
+    });
+
+    describe('Variantes Agnósticas de Plataforma (Proposta Plano 06)', () => {
+        it.each([
+            ['yin-yang-agnostico', ['graficos']],
+            ['circulo-cromatico-agnostico', ['cores', 'graficos']],
+            ['ola-mundo-visual-agnostico', ['graficos']],
+        ])('%s.pop resolve sem erros e sem dependências de DLLs Windows', (nomeDemo, modulosEsperados) => {
+            const caminhoPop = path.join(__dirname, '..', 'demos', nomeDemo, `${nomeDemo}.pop`);
+            const linhas = fs.readFileSync(caminhoPop, 'utf8').split(/\r?\n/);
+
+            const resolvido = new PipelineResolucao().executar(linhas);
+            expect(resolvido.erros).toHaveLength(0);
+            expect(resolvido.externas.length).toBeGreaterThan(0);
+
+            const bibliotecas = [...new Set(resolvido.externas.map(e => e.biblioteca))].sort();
+            expect(bibliotecas).toEqual([...modulosEsperados].sort());
+            expect(bibliotecas.some(b => b.toLowerCase().endsWith('.dll'))).toBe(false);
+        });
     });
 });

@@ -1,0 +1,20 @@
+\ Versão agnóstica de plataforma (proposta do Plano 06) — sem dependência de gdi32.dll
+Rotina para que se execute:
+  Atribua 0 para um descartado.
+  Processe "graficos" "cor_pincel" com 16777215 retornando o descartado.
+  Processe "graficos" "retangulo" com 0 e 0 e 400 e 400 retornando o descartado.
+  Processe "graficos" "cor_pincel" com 0 retornando o descartado.
+  Processe "graficos" "elipse" com 40 e 40 e 360 e 360 retornando o descartado.
+  Processe "graficos" "cor_pincel" com 16777215 retornando o descartado.
+  Processe "graficos" "cor_caneta" com 1 e 16777215 retornando o descartado.
+  Processe "graficos" "fatia" com 41 e 41 e 359 e 359 e 200 e 41 e 200 e 359 retornando o descartado.
+  Processe "graficos" "cor_pincel" com 0 retornando o descartado.
+  Processe "graficos" "cor_caneta" com 1 e 0 retornando o descartado.
+  Processe "graficos" "elipse" com 120 e 200 e 280 e 360 retornando o descartado.
+  Processe "graficos" "cor_pincel" com 16777215 retornando o descartado.
+  Processe "graficos" "cor_caneta" com 1 e 16777215 retornando o descartado.
+  Processe "graficos" "elipse" com 120 e 40 e 280 e 200 retornando o descartado.
+  Processe "graficos" "elipse" com 180 e 260 e 220 e 300 retornando o descartado.
+  Processe "graficos" "cor_pincel" com 0 retornando o descartado.
+  Processe "graficos" "cor_caneta" com 1 e 0 retornando o descartado.
+  Processe "graficos" "elipse" com 180 e 100 e 220 e 140 retornando o descartado.

@@ -1,0 +1,8 @@
+\ Versão agnóstica de plataforma (proposta do Plano 06) — sem dependência de gdi32.dll
+Rotina para que se execute:
+  Atribua 0 para um descartado.
+  Processe "graficos" "cor_pincel" com 16777215 retornando o descartado.
+  Processe "graficos" "retangulo" com 0 e 0 e 400 e 400 retornando o descartado.
+  Processe "graficos" "fonte" com 28 e "Georgia" retornando o descartado.
+  Processe "graficos" "cor_texto" com 16711680 retornando o descartado.
+  Processe "graficos" "texto" com 80 e 200 e "Olá, Mundo Visual!" e 18 retornando o descartado.
