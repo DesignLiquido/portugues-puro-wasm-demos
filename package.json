@@ -8,7 +8,7 @@
     "testes-unitarios": "jest"
   },
   "dependencies": {
-    "@designliquido/portugues-puro": "^0.0.1",
+    "@designliquido/portugues-puro": "^0.1.0",
     "@designliquido/portugues-puro-wasm": "^0.0.0"
   },
   "devDependencies": {
