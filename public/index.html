@@ -129,7 +129,7 @@
 
       <main class="center-pane">
         <div class="center-toolbar">
-          <span id="demo-titulo">Preview</span>
+          <span id="demo-titulo">Prévia</span>
           <div style="display:flex; gap:6px;">
             <button id="btn-compartilhar" class="toggle-btn" onclick="compartilharDemo()">Compartilhar</button>
             <button class="toggle-btn" onclick="reexecutarAtual()">↻ Executar novamente</button>
@@ -266,7 +266,7 @@
     }
 
     async function executarWasm(demo) {
-      document.getElementById('demo-titulo').textContent = `Preview — ${demo.nome}`;
+      document.getElementById('demo-titulo').textContent = `Prévia — ${demo.nome}`;
       document.getElementById('status-texto').textContent = `Executando ${demo.wasm}...`;
       ctx.clearRect(0, 0, 400, 400);
 
