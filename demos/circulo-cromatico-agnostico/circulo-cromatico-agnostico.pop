@@ -1,64 +1,64 @@
-\ Versão agnóstica de plataforma (proposta do Plano 06) — sem dependência de shlwapi.dll e gdi32.dll
+\ Versão agnóstica de plataforma — sem dependência de shlwapi.dll e gdi32.dll
 Rotina para que se execute:
   Atribua 0 para um descartado.
   Atribua 0 para uma cor.
 
-  Processe "cores" "hsl_para_rgb" com 0 e 120 e 240 retornando a cor.
-  Processe "graficos" "cor_pincel" com a cor retornando o descartado.
-  Processe "graficos" "cor_caneta" com 1 e a cor retornando o descartado.
-  Processe "graficos" "fatia" com 40 e 40 e 360 e 360 e 360 e 200 e 339 e 120 retornando o descartado.
+  Chame a função "hsl_para_rgb" da biblioteca "cores" com 0 e 120 e 240 solicitando a cor.
+  Chame a função "cor_pincel" da biblioteca "graficos" com a cor solicitando o descartado.
+  Chame a função "cor_caneta" da biblioteca "graficos" com 1 e a cor solicitando o descartado.
+  Chame a função "fatia" da biblioteca "graficos" com 40 e 40 e 360 e 360 e 360 e 200 e 339 e 120 solicitando o descartado.
 
-  Processe "cores" "hsl_para_rgb" com 20 e 120 e 240 retornando a cor.
-  Processe "graficos" "cor_pincel" com a cor retornando o descartado.
-  Processe "graficos" "cor_caneta" com 1 e a cor retornando o descartado.
-  Processe "graficos" "fatia" com 40 e 40 e 360 e 360 e 339 e 120 e 280 e 61 retornando o descartado.
+  Chame a função "hsl_para_rgb" da biblioteca "cores" com 20 e 120 e 240 solicitando a cor.
+  Chame a função "cor_pincel" da biblioteca "graficos" com a cor solicitando o descartado.
+  Chame a função "cor_caneta" da biblioteca "graficos" com 1 e a cor solicitando o descartado.
+  Chame a função "fatia" da biblioteca "graficos" com 40 e 40 e 360 e 360 e 339 e 120 e 280 e 61 solicitando o descartado.
 
-  Processe "cores" "hsl_para_rgb" com 40 e 120 e 240 retornando a cor.
-  Processe "graficos" "cor_pincel" com a cor retornando o descartado.
-  Processe "graficos" "cor_caneta" com 1 e a cor retornando o descartado.
-  Processe "graficos" "fatia" com 40 e 40 e 360 e 360 e 280 e 61 e 200 e 40 retornando o descartado.
+  Chame a função "hsl_para_rgb" da biblioteca "cores" com 40 e 120 e 240 solicitando a cor.
+  Chame a função "cor_pincel" da biblioteca "graficos" com a cor solicitando o descartado.
+  Chame a função "cor_caneta" da biblioteca "graficos" com 1 e a cor solicitando o descartado.
+  Chame a função "fatia" da biblioteca "graficos" com 40 e 40 e 360 e 360 e 280 e 61 e 200 e 40 solicitando o descartado.
 
-  Processe "cores" "hsl_para_rgb" com 60 e 120 e 240 retornando a cor.
-  Processe "graficos" "cor_pincel" com a cor retornando o descartado.
-  Processe "graficos" "cor_caneta" com 1 e a cor retornando o descartado.
-  Processe "graficos" "fatia" com 40 e 40 e 360 e 360 e 200 e 40 e 120 e 61 retornando o descartado.
+  Chame a função "hsl_para_rgb" da biblioteca "cores" com 60 e 120 e 240 solicitando a cor.
+  Chame a função "cor_pincel" da biblioteca "graficos" com a cor solicitando o descartado.
+  Chame a função "cor_caneta" da biblioteca "graficos" com 1 e a cor solicitando o descartado.
+  Chame a função "fatia" da biblioteca "graficos" com 40 e 40 e 360 e 360 e 200 e 40 e 120 e 61 solicitando o descartado.
 
-  Processe "cores" "hsl_para_rgb" com 80 e 120 e 240 retornando a cor.
-  Processe "graficos" "cor_pincel" com a cor retornando o descartado.
-  Processe "graficos" "cor_caneta" com 1 e a cor retornando o descartado.
-  Processe "graficos" "fatia" com 40 e 40 e 360 e 360 e 120 e 61 e 61 e 120 retornando o descartado.
+  Chame a função "hsl_para_rgb" da biblioteca "cores" com 80 e 120 e 240 solicitando a cor.
+  Chame a função "cor_pincel" da biblioteca "graficos" com a cor solicitando o descartado.
+  Chame a função "cor_caneta" da biblioteca "graficos" com 1 e a cor solicitando o descartado.
+  Chame a função "fatia" da biblioteca "graficos" com 40 e 40 e 360 e 360 e 120 e 61 e 61 e 120 solicitando o descartado.
 
-  Processe "cores" "hsl_para_rgb" com 100 e 120 e 240 retornando a cor.
-  Processe "graficos" "cor_pincel" com a cor retornando o descartado.
-  Processe "graficos" "cor_caneta" com 1 e a cor retornando o descartado.
-  Processe "graficos" "fatia" com 40 e 40 e 360 e 360 e 61 e 120 e 40 e 200 retornando o descartado.
+  Chame a função "hsl_para_rgb" da biblioteca "cores" com 100 e 120 e 240 solicitando a cor.
+  Chame a função "cor_pincel" da biblioteca "graficos" com a cor solicitando o descartado.
+  Chame a função "cor_caneta" da biblioteca "graficos" com 1 e a cor solicitando o descartado.
+  Chame a função "fatia" da biblioteca "graficos" com 40 e 40 e 360 e 360 e 61 e 120 e 40 e 200 solicitando o descartado.
 
-  Processe "cores" "hsl_para_rgb" com 120 e 120 e 240 retornando a cor.
-  Processe "graficos" "cor_pincel" com a cor retornando o descartado.
-  Processe "graficos" "cor_caneta" com 1 e a cor retornando o descartado.
-  Processe "graficos" "fatia" com 40 e 40 e 360 e 360 e 40 e 200 e 61 e 280 retornando o descartado.
+  Chame a função "hsl_para_rgb" da biblioteca "cores" com 120 e 120 e 240 solicitando a cor.
+  Chame a função "cor_pincel" da biblioteca "graficos" com a cor solicitando o descartado.
+  Chame a função "cor_caneta" da biblioteca "graficos" com 1 e a cor solicitando o descartado.
+  Chame a função "fatia" da biblioteca "graficos" com 40 e 40 e 360 e 360 e 40 e 200 e 61 e 280 solicitando o descartado.
 
-  Processe "cores" "hsl_para_rgb" com 140 e 120 e 240 retornando a cor.
-  Processe "graficos" "cor_pincel" com a cor retornando o descartado.
-  Processe "graficos" "cor_caneta" com 1 e a cor retornando o descartado.
-  Processe "graficos" "fatia" com 40 e 40 e 360 e 360 e 61 e 280 e 120 e 339 retornando o descartado.
+  Chame a função "hsl_para_rgb" da biblioteca "cores" com 140 e 120 e 240 solicitando a cor.
+  Chame a função "cor_pincel" da biblioteca "graficos" com a cor solicitando o descartado.
+  Chame a função "cor_caneta" da biblioteca "graficos" com 1 e a cor solicitando o descartado.
+  Chame a função "fatia" da biblioteca "graficos" com 40 e 40 e 360 e 360 e 61 e 280 e 120 e 339 solicitando o descartado.
 
-  Processe "cores" "hsl_para_rgb" com 160 e 120 e 240 retornando a cor.
-  Processe "graficos" "cor_pincel" com a cor retornando o descartado.
-  Processe "graficos" "cor_caneta" com 1 e a cor retornando o descartado.
-  Processe "graficos" "fatia" com 40 e 40 e 360 e 360 e 120 e 339 e 200 e 360 retornando o descartado.
+  Chame a função "hsl_para_rgb" da biblioteca "cores" com 160 e 120 e 240 solicitando a cor.
+  Chame a função "cor_pincel" da biblioteca "graficos" com a cor solicitando o descartado.
+  Chame a função "cor_caneta" da biblioteca "graficos" com 1 e a cor solicitando o descartado.
+  Chame a função "fatia" da biblioteca "graficos" com 40 e 40 e 360 e 360 e 120 e 339 e 200 e 360 solicitando o descartado.
 
-  Processe "cores" "hsl_para_rgb" com 180 e 120 e 240 retornando a cor.
-  Processe "graficos" "cor_pincel" com a cor retornando o descartado.
-  Processe "graficos" "cor_caneta" com 1 e a cor retornando o descartado.
-  Processe "graficos" "fatia" com 40 e 40 e 360 e 360 e 200 e 360 e 280 e 339 retornando o descartado.
+  Chame a função "hsl_para_rgb" da biblioteca "cores" com 180 e 120 e 240 solicitando a cor.
+  Chame a função "cor_pincel" da biblioteca "graficos" com a cor solicitando o descartado.
+  Chame a função "cor_caneta" da biblioteca "graficos" com 1 e a cor solicitando o descartado.
+  Chame a função "fatia" da biblioteca "graficos" com 40 e 40 e 360 e 360 e 200 e 360 e 280 e 339 solicitando o descartado.
 
-  Processe "cores" "hsl_para_rgb" com 200 e 120 e 240 retornando a cor.
-  Processe "graficos" "cor_pincel" com a cor retornando o descartado.
-  Processe "graficos" "cor_caneta" com 1 e a cor retornando o descartado.
-  Processe "graficos" "fatia" com 40 e 40 e 360 e 360 e 280 e 339 e 339 e 280 retornando o descartado.
+  Chame a função "hsl_para_rgb" da biblioteca "cores" com 200 e 120 e 240 solicitando a cor.
+  Chame a função "cor_pincel" da biblioteca "graficos" com a cor solicitando o descartado.
+  Chame a função "cor_caneta" da biblioteca "graficos" com 1 e a cor solicitando o descartado.
+  Chame a função "fatia" da biblioteca "graficos" com 40 e 40 e 360 e 360 e 280 e 339 e 339 e 280 solicitando o descartado.
 
-  Processe "cores" "hsl_para_rgb" com 220 e 120 e 240 retornando a cor.
-  Processe "graficos" "cor_pincel" com a cor retornando o descartado.
-  Processe "graficos" "cor_caneta" com 1 e a cor retornando o descartado.
-  Processe "graficos" "fatia" com 40 e 40 e 360 e 360 e 339 e 280 e 360 e 200 retornando o descartado.
+  Chame a função "hsl_para_rgb" da biblioteca "cores" com 220 e 120 e 240 solicitando a cor.
+  Chame a função "cor_pincel" da biblioteca "graficos" com a cor solicitando o descartado.
+  Chame a função "cor_caneta" da biblioteca "graficos" com 1 e a cor solicitando o descartado.
+  Chame a função "fatia" da biblioteca "graficos" com 40 e 40 e 360 e 360 e 339 e 280 e 360 e 200 solicitando o descartado.

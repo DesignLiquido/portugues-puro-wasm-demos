@@ -237,7 +237,7 @@
         .replace(/>/g, '&gt;');
       return escapada
         .replace(/(".*?")/g, '<span class="tok-str">$1</span>')
-        .replace(/\b(Rotina|para que se execute|Atribua|Processe|Itere|Reitere|Se|pare|Adicione|Subtraia|retornando)\b/g, '<span class="tok-kw">$1</span>')
+        .replace(/\b(Rotina|para que se execute|Atribua|Processe|Chame a função|da biblioteca|Itere|Reitere|Se|pare|Adicione|Subtraia|retornando|solicitando)\b/g, '<span class="tok-kw">$1</span>')
         .replace(/\b(\d+)\b/g, '<span class="tok-num">$1</span>');
     }
 

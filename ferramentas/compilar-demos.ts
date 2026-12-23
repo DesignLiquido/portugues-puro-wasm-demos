@@ -1,7 +1,12 @@
 import Module from 'module';
 const origResolve = (Module as any)._resolveFilename;
 (Module as any)._resolveFilename = function (request: string, parent: any, isMain: boolean, options: any) {
-    if (request === '@designliquido/portugues-puro-wasm') {
+    if (request === '@designliquido/portugues-puro') {
+        request = caminho.resolve(__dirname, '..', '..', 'portugues-puro', 'dist', 'index.js');
+    } else if (request.startsWith('@designliquido/portugues-puro/')) {
+        const sub = request.slice('@designliquido/portugues-puro/'.length);
+        request = caminho.resolve(__dirname, '..', '..', 'portugues-puro', 'dist', `${sub}.js`);
+    } else if (request === '@designliquido/portugues-puro-wasm') {
         request = caminho.resolve(__dirname, '..', '..', 'portugues-puro-wasm', 'dist', 'index.js');
     } else if (request === '@designliquido/portugues-puro-llvm') {
         request = caminho.resolve(__dirname, '..', '..', 'portugues-puro-llvm', 'dist', 'index.js');
