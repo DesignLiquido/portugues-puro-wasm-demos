@@ -34,12 +34,6 @@ for (const nomeDemo of sistemaArquivos.readdirSync(dirDemos)) {
 
     const linhas = conteudo.split(/\r?\n/);
     const resolvido = new PipelineResolucao().executar(linhas);
-    const usaModulosAgnosticos = resolvido.externas.some(e => !e.biblioteca.toLowerCase().endsWith('.dll'));
-    if (usaModulosAgnosticos) {
-        console.log(`Fonte agnóstico copiado (aguardando suporte em @designliquido/portugues-puro-wasm): ${nomeDemo}`);
-        continue;
-    }
-
     const { ir } = new CompiladorWasm().compilarIr(resolvido, { nomeModulo: nomeDemo });
     const destino = caminho.join(dirSaida, `${nomeDemo}.wasm`);
     ligarParaWasm(ir, destino, false);

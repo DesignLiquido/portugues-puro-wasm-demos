@@ -159,8 +159,11 @@
   <script>
     const DEMOS = [
       { id: 'yin-yang', nome: 'Yin Yang', wasm: 'wasm/yin-yang.wasm', src: 'src/yin-yang.pop' },
+      { id: 'yin-yang-agnostico', nome: 'Yin Yang (Agnóstico)', wasm: 'wasm/yin-yang-agnostico.wasm', src: 'src/yin-yang-agnostico.pop' },
       { id: 'circulo-cromatico', nome: 'Círculo Cromático', wasm: 'wasm/circulo-cromatico.wasm', src: 'src/circulo-cromatico.pop' },
-      { id: 'ola-mundo-visual', nome: 'Olá Mundo Visual', wasm: 'wasm/ola-mundo-visual.wasm', src: 'src/ola-mundo-visual.pop' }
+      { id: 'circulo-cromatico-agnostico', nome: 'Círculo Cromático (Agnóstico)', wasm: 'wasm/circulo-cromatico-agnostico.wasm', src: 'src/circulo-cromatico-agnostico.pop' },
+      { id: 'ola-mundo-visual', nome: 'Olá Mundo Visual', wasm: 'wasm/ola-mundo-visual.wasm', src: 'src/ola-mundo-visual.pop' },
+      { id: 'ola-mundo-visual-agnostico', nome: 'Olá Mundo Visual (Agnóstico)', wasm: 'wasm/ola-mundo-visual-agnostico.wasm', src: 'src/ola-mundo-visual-agnostico.pop' }
     ];
 
     const paramsIniciais = new URLSearchParams(window.location.search);
@@ -336,7 +339,19 @@
           ctx.font = fonte;
           ctx.fillText(lerStr(memoria, ptr), x, y);
           return 1;
-        }
+        },
+        pp_graf_cor_pincel: (c) => { fill = colorrefParaCss(c); return 1; },
+        pp_graf_cor_caneta: (_w, c) => { stroke = colorrefParaCss(c); return 1; },
+        pp_graf_retangulo: (l, t, r, b) => env.pp_gdi_rectangle(0, l, t, r, b),
+        pp_graf_elipse: (l, t, r, b) => env.pp_gdi_ellipse(0, l, t, r, b),
+        pp_graf_fatia: (l, t, r, b, x1, y1, x2, y2) => env.pp_gdi_pie(0, l, t, r, b, x1, y1, x2, y2),
+        pp_graf_fonte: (alt, ptr) => {
+          const fam = lerStr(memoria, ptr) || 'sans-serif';
+          fonte = `${Math.max(8, Math.abs(alt || 16))}px ${fam}`;
+          return 1;
+        },
+        pp_graf_cor_texto: (c) => { textCor = colorrefParaCss(c); return c; },
+        pp_graf_texto: (x, y, ptr, len) => env.pp_gdi_text_out_a(0, x, y, ptr, len)
       };
 
       const { instance } = await WebAssembly.instantiateStreaming(fetch(demo.wasm), { env });
